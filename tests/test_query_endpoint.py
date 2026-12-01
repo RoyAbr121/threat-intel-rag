@@ -68,6 +68,18 @@ def _events(body: str) -> list[str]:
     return body[: -len("\n\n")].split("\n\n")
 
 
+def _payload(event: str) -> str:
+    """Decode one event's payload, failing with a readable message."""
+    try:
+        payload = json.loads(event.removeprefix("data: "))
+    except json.JSONDecodeError:
+        pytest.fail(f"event payload is not JSON-encoded (raw framing?): {event!r}")
+
+    assert isinstance(payload, str), f"event payload is not a string: {event!r}"
+
+    return payload
+
+
 def test_query_streams_well_formed_sse(client: TestClient) -> None:
     response = client.post("/v1/query", json={"question": f"What is {_PINNED}?"})
 
@@ -80,16 +92,16 @@ def test_query_streams_well_formed_sse(client: TestClient) -> None:
     assert events[-1] == "data: [DONE]"
 
     for event in events[:-1]:
-        assert event.startswith("data: ")
+        assert event.startswith("data: "), f"event has no 'data: ' field: {event!r}"
         assert "\n" not in event, "a bare newline inside an event ends it early"
-        assert isinstance(json.loads(event.removeprefix("data: ")), str)
+        _payload(event)
 
 
 def test_routed_question_returns_its_pinned_cve(client: TestClient) -> None:
     response = client.post("/v1/query", json={"question": f"What is {_PINNED}?"})
 
     events = _events(response.text)
-    answer = "".join(json.loads(e.removeprefix("data: ")) for e in events[:-1])
+    answer = "".join(_payload(e) for e in events[:-1])
 
     assert f"[{_PINNED}]" in answer
     assert ".\n\n" in answer, "the paragraph-break token must survive the wire"
