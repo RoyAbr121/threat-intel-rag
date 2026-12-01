@@ -17,11 +17,16 @@ jobs:
       - name: Install dependencies
         run: uv sync --dev
 
+      # every folder with tracked Python code; alembic/ is excluded by
+      # pyproject.toml for both ruff and mypy
       - name: Lint
-        run: uv run ruff check src/ tests/
+        run: uv run ruff check src/ tests/ evals/ .claude/hooks/
+
+      - name: Format check
+        run: uv run ruff format --check src/ tests/ evals/ .claude/hooks/
 
       - name: Type check
-        run: uv run mypy src/
+        run: uv run mypy src/ tests/ evals/ .claude/hooks/
 
   test:
     runs-on: ubuntu-latest
