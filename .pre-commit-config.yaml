@@ -1,15 +1,23 @@
 repos:
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.9.0
-    hooks:
-      - id: ruff
-        args: [--fix]
-        exclude: ^alembic/versions/
-      - id: ruff-format
-        exclude: ^alembic/versions/
-
+  # Every tool runs from the project environment, so uv.lock is the only
+  # place a version is pinned and pre-commit, CI and the Claude Code hooks
+  # can never disagree about which ruff or mypy they run.
   - repo: local
     hooks:
+      - id: ruff
+        name: ruff
+        entry: uv run ruff check --fix
+        language: system
+        types: [python]
+        exclude: ^alembic/versions/
+
+      - id: ruff-format
+        name: ruff-format
+        entry: uv run ruff format
+        language: system
+        types: [python]
+        exclude: ^alembic/versions/
+
       - id: mypy
         name: mypy
         entry: uv run mypy
