@@ -106,7 +106,6 @@ async def _grade_chunk(
 
     prompt = _GRADE_TEMPLATE.format(question=question, records=records, count=len(hits))
     raw = await provider.generate(prompt, temperature=0.0)
-    # print(f"\n--- CHUNK ({len(hits)}) ---\n{raw.strip()}\n")
 
     return _parse_verdicts(raw)
 

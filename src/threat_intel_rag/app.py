@@ -11,15 +11,11 @@ from pydantic import BaseModel, Field
 from threat_intel_rag.agent.graph import build_graph
 from threat_intel_rag.llm.ollama import OllamaProvider
 
-_NOT_STR_THRESHOLD = 100
-
 logger = structlog.get_logger()
 
 app = FastAPI(title="Threat Intel RAG", version="0.1.0")
 provider = OllamaProvider()
 graph = build_graph(provider)
-
-_not_str_count = 0
 
 
 @app.get("/health")
