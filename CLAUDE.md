@@ -206,6 +206,8 @@ docker compose up -d                   # start all services
 docker compose ps                      # check health
 ```
 
+**Verification hooks** (`.claude/settings.json`, script in `.claude/hooks/verify.py`): after Claude edits a `.py` file, ruff auto-fixes and checks that file; when Claude finishes a turn in which any `.py` file changed, mypy then pytest run over the project. Failures go back to Claude to fix; a second failure in the same turn is shown to the developer instead. Pre-commit and CI remain the final gates.
+
 ## Project structure
 
 ```
