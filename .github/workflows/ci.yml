@@ -20,13 +20,13 @@ jobs:
       # every folder with tracked Python code; alembic/ is excluded by
       # pyproject.toml for both ruff and mypy
       - name: Lint
-        run: uv run ruff check src/ tests/ evals/ .claude/hooks/
+        run: uv run ruff check src/ tests/ evals/ .claude/hooks/ .claude/skills/
 
       - name: Format check
-        run: uv run ruff format --check src/ tests/ evals/ .claude/hooks/
+        run: uv run ruff format --check src/ tests/ evals/ .claude/hooks/ .claude/skills/
 
       - name: Type check
-        run: uv run mypy src/ tests/ evals/ .claude/hooks/
+        run: uv run mypy src/ tests/ evals/ .claude/hooks/ .claude/skills/
 
   test:
     runs-on: ubuntu-latest

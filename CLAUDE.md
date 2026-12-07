@@ -208,6 +208,8 @@ docker compose ps                      # check health
 
 **Verification hooks** (`.claude/settings.json`, script in `.claude/hooks/verify.py`): after Claude edits a `.py` file, ruff auto-fixes and checks that file; when Claude finishes a turn in which any `.py` file changed, mypy then pytest run over the project. Failures go back to Claude to fix; a second failure in the same turn is shown to the developer instead. Pre-commit and CI remain the final gates.
 
+**Review skill** (`/review-change`, in `.claude/skills/review-change/`): every change to a file in this repo is staged outside the repo, shown as a full diff and as Cursor diff tabs, and applied only after the developer approves. Claude uses it automatically before changing files; commits and pushes stay a separate request.
+
 ## Project structure
 
 ```
