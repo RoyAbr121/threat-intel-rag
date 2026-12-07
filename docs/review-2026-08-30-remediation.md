@@ -16,8 +16,9 @@ MIT"). Phase 4 in progress — Steps 4.1, 4.2, 4.2a, 4.3a, 4.3b complete; Step 4
 in `artifacts/step-4.3-per-entity-retrieval.html` but **not yet written in code**. Two unrelated
 working-tree edits were uncommitted in `agent/graph.py` and `query/rag.py`.
 
-**Note on `CLAUDE.md`:** it is gitignored (`.gitignore:59`), so its history is *not* in git.
-The 2026-08-30 restructure of that file (items 19 and 17) cannot be recovered with `git show`.
+**Note on `CLAUDE.md`:** when this file was written, `CLAUDE.md` was gitignored, so its earlier
+history is *not* in git. It has been tracked since commit `e324363` (2026-08-30), which also holds
+its restructured version (items 19 and 17); only the pre-restructure text cannot be recovered.
 
 ---
 
@@ -53,7 +54,7 @@ the backlog rests on, recorded so no future session has to re-derive them or gue
 | `normalize_cve()` keeps only ID, CVSS and description | Read `ingestion/pipeline.py:18-30` | Returns `f"{cve.id}{severity}\n{description}"`. Nothing else survives into the indexed text. |
 | CPE cannot be backfilled locally | Read the first record of `corpus_nvd.jsonl` | The dump holds only `cve_id`, `embed_model`, `published`, `source`, `text` — it is the *normalized* output, not the raw NVD payload. Recovering CPE needs a full re-fetch of ~185k records from the NVD API. |
 | Test count and scope | `ls tests/` | Two files: `test_grade.py`, `test_sse.py`. 14 tests, all pure, none crossing the HTTP boundary. |
-| `CLAUDE.md` is not version-controlled | `git check-ignore -v CLAUDE.md` | `.gitignore:59`. |
+| `CLAUDE.md` is not version-controlled | `git check-ignore -v CLAUDE.md` | `.gitignore:59` at the time. **Superseded:** tracked since commit `e324363` (2026-08-30). |
 | `artifacts/` is not version-controlled | `git check-ignore -v` / `.gitignore:50-52` | Untracked by design; published copies live as Claude artifacts. |
 
 ---
@@ -433,7 +434,8 @@ Seven standing rules that had been buried *inside* step narratives were extracte
 "Active constraints" section rather than deleted with them: the pinned stack, golden v2 as the
 ruler, `candidates=20`, metadata-as-soft-signal, the overlay re-run requirement, the ratified brief
 deviations, and post-Phase-8 future work. Pre-edit copy was saved to the session scratchpad, which
-is temporary — and `CLAUDE.md` is gitignored, so there is no other copy.
+is temporary — and `CLAUDE.md` was then gitignored, so the pre-restructure text has no other
+copy. The restructured version is in git: tracking began in the same commit, `e324363`.
 
 ### 20 — "Code — typed, not pasted" may have lapsed · Self-check · **done (2026-11-22)**
 
@@ -500,6 +502,7 @@ test in with the held-out set, because a broken product path would corrupt the f
 2. ~~**Item 20 — typed, not pasted.** Still holding at Phase 4 scale, or should the methodology be
    amended to match what is actually happening?~~ **Answered 2026-11-22:** amended. Code is
    generated and reviewed, not typed.
-3. **Tracking `CLAUDE.md`.** It is gitignored, so its history is unrecoverable and this session's
+3. ~~**Tracking `CLAUDE.md`.** It is gitignored, so its history is unrecoverable and this session's
    restructure exists in one place. For a portfolio repository, tracking it would be defensible;
-   that is a deliberate call, not an oversight to fix silently.
+   that is a deliberate call, not an oversight to fix silently.~~ **Answered 2026-08-30:** tracked,
+   from commit `e324363`; the reason is recorded in `.gitignore`.
